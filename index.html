@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PH Investment Signals — Weekly LGU Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: #1A1A2E;
+            background: #FFFFFF;
+            line-height: 1.6;
+        }
+        .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            padding: 40px 0 20px;
+            border-bottom: 1px solid #E8E8EE;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1B2A4A;
+            letter-spacing: -0.3px;
+        }
+        .logo span { color: #C8963E; }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 64px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #1B2A4A;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #4A4A6A;
+            max-width: 560px;
+            margin: 0 auto 32px;
+        }
+        .hero-form {
+            display: flex;
+            gap: 8px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+        .hero-form input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1.5px solid #D0D0E0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .hero-form input:focus { border-color: #1B2A4A; }
+        .hero-form button {
+            padding: 14px 28px;
+            background: #2D8B4E;
+            color: #FFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .hero-form button:hover { background: #24703F; }
+        .hero-note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #8A8AA0;
+        }
+
+        /* Stats bar */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 40px 0;
+            border-top: 1px solid #E8E8EE;
+            border-bottom: 1px solid #E8E8EE;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1B2A4A;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #6C757D;
+            margin-top: 4px;
+        }
+
+        /* Section */
+        section { padding: 64px 0; }
+        section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1B2A4A;
+            margin-bottom: 8px;
+        }
+        section .subtitle {
+            font-size: 15px;
+            color: #6C757D;
+            margin-bottom: 32px;
+        }
+
+        /* Sample Issue */
+        .sample-issue {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 32px;
+            border: 1px solid #E8E8EE;
+        }
+        .sample-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .sample-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1B2A4A;
+        }
+        .sample-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: #C8963E;
+            background: #FDF6E8;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .sample-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #E8E8EE;
+        }
+        .sample-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .sample-item .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1B2A4A;
+            background: #E8E8F0;
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .sample-item .title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1B2A4A;
+            margin-bottom: 4px;
+        }
+        .sample-item .meta {
+            font-size: 13px;
+            color: #6C757D;
+            margin-bottom: 6px;
+        }
+        .sample-item .context {
+            font-size: 14px;
+            color: #4A4A6A;
+            line-height: 1.5;
+        }
+        .sample-item .context em {
+            color: #6C757D;
+            font-style: italic;
+        }
+
+        /* LGU List */
+        .lgu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .lgu-item {
+            padding: 10px 14px;
+            background: #F8F9FA;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1A1A2E;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .lgu-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2D8B4E;
+            flex-shrink: 0;
+        }
+        .lgu-item .region-tag {
+            font-size: 11px;
+            color: #6C757D;
+            margin-left: auto;
+        }
+
+        /* How it works */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1B2A4A;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .step h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1B2A4A;
+            margin-bottom: 4px;
+        }
+        .step p {
+            font-size: 14px;
+            color: #4A4A6A;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #E8E8EE;
+            text-align: center;
+            font-size: 13px;
+            color: #6C757D;
+        }
+        footer a { color: #1B2A4A; text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .hero-form { flex-direction: column; }
+            .stats { gap: 24px; }
+            .lgu-grid { grid-template-columns: 1fr; }
+            .sample-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">PH<span>Investment</span>Signals</div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>What's happening in<br />Philippine provinces<br />that matters to you.</h1>
+            <p>Weekly intelligence briefings from 50+ LGU websites — curated for investors, consultants, and real estate professionals who need to know what's happening outside Manila.</p>
+            <form class="hero-form" onsubmit="event.preventDefault(); alert('Demo — subscribe in production!')">
+                <input type="email" placeholder="Enter your email" required />
+                <button type="submit">Subscribe Free</button>
+            </form>
+            <p class="hero-note">No spam. One email per week. Unsubscribe anytime.</p>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">LGUs Monitored</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">28</div>
+            <div class="stat-label">RSS Feeds</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15</div>
+            <div class="stat-label">Regions Covered</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">Weekly</div>
+            <div class="stat-label">Digest</div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <h2>What you'll get</h2>
+            <p class="subtitle">Every week, 5–10 curated announcements from across the Philippines with one sentence of context on why they matter.</p>
+
+            <div class="sample-issue">
+                <div class="sample-header">
+                    <h3>📬 July 21, 2026 — Top Signals</h3>
+                    <span class="sample-badge">Sample Issue</span>
+                </div>
+
+                <div class="sample-item">
+                    <span class="tag">🏆 Top Signal</span>
+                    <div class="title">Bulacan approves 50-hectare ecozone in Marilao</div>
+                    <div class="meta">Bulacan.gov.ph · 2 days ago</div>
+                    <div class="context"><em>Why this matters:</em> Bulacan is already the manufacturing hub of Central Luzon. This ecozone + the NLEX-SLEX connector road means locators can reach both Metro Manila and Clark within 1.5 hours.</div>
+                </div>
+
+                <div class="sample-item">
+                    <span class="tag">📊 Infrastructure</span>
+                    <div class="title">Cavite finalizes PHP 2.8B coastal road — Bacoor to Kawit</div>
+                    <div class="meta">Cavite.gov.ph · 5 days ago</div>
+                    <div class="context"><em>Why this matters:</em> The Bacoor-Kawit corridor is undervalued right now. This road unlocks that stretch for development.</div>
+                </div>
+
+                <div class="sample-item">
+                    <span class="tag">📊 Business Climate</span>
+                    <div class="title">Davao City launches "Green Lane" for business permits</div>
+                    <div class="meta">Davaocity.gov.ph · 1 week ago</div>
+                    <div class="context"><em>Why this matters:</em> Real-time online tracking with 7-day processing target. Signals Davao is serious about ease of doing business.</div>
+                </div>
+
+                <div class="sample-item">
+                    <span class="tag">📊 Investment</span>
+                    <div class="title">Bataan offers tax holidays for data center operators</div>
+                    <div class="meta">Bataan.gov.ph · 1 week ago</div>
+                    <div class="context"><em>Why this matters:</em> 6-year income tax holiday for investments > PHP 500M. Bataan is positioning as a data center alternative to Laguna.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>LGUs we monitor</h2>
+            <p class="subtitle">Real-time RSS feeds from 28 active LGUs across 15 regions.</p>
+            <div class="lgu-grid">
+                <div class="lgu-item"><span class="dot"></span>Quezon City <span class="region-tag">NCR</span></div>
+                <div class="lgu-item"><span class="dot"></span>Manila <span class="region-tag">NCR</span></div>
+                <div class="lgu-item"><span class="dot"></span>Pasay <span class="region-tag">NCR</span></div>
+                <div class="lgu-item"><span class="dot"></span>Mandaluyong <span class="region-tag">NCR</span></div>
+                <div class="lgu-item"><span class="dot"></span>San Juan <span class="region-tag">NCR</span></div>
+                <div class="lgu-item"><span class="dot"></span>Cavite <span class="region-tag">CALABARZON</span></div>
+                <div class="lgu-item"><span class="dot"></span>Bacoor <span class="region-tag">CALABARZON</span></div>
+                <div class="lgu-item"><span class="dot"></span>Bataan <span class="region-tag">Central Luzon</span></div>
+                <div class="lgu-item"><span class="dot"></span>Bulacan <span class="region-tag">Central Luzon</span></div>
+                <div class="lgu-item"><span class="dot"></span>Pangasinan <span class="region-tag">Central Luzon</span></div>
+                <div class="lgu-item"><span class="dot"></span>Bacolod <span class="region-tag">W. Visayas</span></div>
+                <div class="lgu-item"><span class="dot"></span>Iloilo City <span class="region-tag">W. Visayas</span></div>
+                <div class="lgu-item"><span class="dot"></span>Bohol <span class="region-tag">C. Visayas</span></div>
+                <div class="lgu-item"><span class="dot"></span>Tacloban <span class="region-tag">E. Visayas</span></div>
+                <div class="lgu-item"><span class="dot"></span>Davao City <span class="region-tag">Davao</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>How it works</h2>
+            <p class="subtitle">No dashboard to check. No firehose. Just the signal, delivered.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div>
+                        <h4>We scrape 50+ LGU websites weekly</h4>
+                        <p>Every week, we pull announcements from 28 verified RSS feeds across 50+ LGUs.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div>
+                        <h4>We curate what matters</h4>
+                        <p>From dozens of announcements, we pick the 5–10 that signal investment opportunities, infrastructure changes, or policy shifts.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div>
+                        <h4>We tell you why it matters</h4>
+                        <p>Each item comes with one sentence of context — what it means for investors, developers, and site selectors.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div>
+                        <h4>Delivered to your inbox</h4>
+                        <p>One email. Every week. No noise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container" style="text-align:center;">
+            <h2>Ready to get the signal?</h2>
+            <p class="subtitle" style="margin-bottom:24px;">Join the first subscribers. No spam, unsubscribe anytime.</p>
+            <form class="hero-form" style="max-width:440px;margin:0 auto;" onsubmit="event.preventDefault(); alert('Demo — subscribe in production!')">
+                <input type="email" placeholder="Enter your email" required />
+                <button type="submit">Subscribe Free</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>PH Investment Signals &mdash; Weekly intelligence from Philippine LGUs.</p>
+            <p style="margin-top:4px;">Built for investors, consultants, and real estate professionals.</p>
+        </div>
+    </footer>
+</body>
+</html>
